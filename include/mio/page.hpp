@@ -68,7 +68,7 @@ inline size_t page_size()
 }
 
 /**
- * Alligns `offset` to the operating's system page size such that it subtracts the
+ * Aligns `offset` to the operating system's page size such that it subtracts the
  * difference until the nearest page boundary before `offset`, or does nothing if
  * `offset` is already page aligned.
  */

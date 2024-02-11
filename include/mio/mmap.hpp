@@ -85,7 +85,7 @@ private:
     size_type mapped_length_ = 0;
 
     // Letting user map a file using both an existing file handle and a path
-    // introcudes some complexity (see `is_handle_internal_`).
+    // introduces some complexity (see `is_handle_internal_`).
     // On POSIX, we only need a file handle to create a mapping, while on
     // Windows systems the file handle is necessary to retrieve a file mapping
     // handle, but any subsequent operations on the mapped region must be done
@@ -96,7 +96,7 @@ private:
 #endif
 
     // Letting user map a file using both an existing file handle and a path
-    // introcudes some complexity in that we must not close the file handle if
+    // introduces some complexity in that we must not close the file handle if
     // user provided it, but we must close it if we obtained it using the
     // provided path. For this reason, this flag is used to determine when to
     // close `file_handle_`.
@@ -106,7 +106,7 @@ public:
     /**
      * The default constructed mmap object is in a non-mapped state, that is,
      * any operation that attempts to access nonexistent underlying data will
-     * result in undefined behaviour/segmentation faults.
+     * result in undefined behavior/segmentation faults.
      */
     basic_mmap() = default;
 
@@ -201,7 +201,7 @@ public:
 
     /**
      * Returns an iterator to the first requested byte, if a valid memory mapping
-     * exists, otherwise this function call is undefined behaviour.
+     * exists, otherwise this function call is undefined behavior.
      */
     template<
         access_mode A = AccessMode,
@@ -212,7 +212,7 @@ public:
 
     /**
      * Returns an iterator one past the last requested byte, if a valid memory mapping
-     * exists, otherwise this function call is undefined behaviour.
+     * exists, otherwise this function call is undefined behavior.
      */
     template<
         access_mode A = AccessMode,
@@ -224,7 +224,7 @@ public:
     /**
      * Returns a reverse iterator to the last memory mapped byte, if a valid
      * memory mapping exists, otherwise this function call is undefined
-     * behaviour.
+     * behavior.
      */
     template<
         access_mode A = AccessMode,
@@ -237,7 +237,7 @@ public:
 
     /**
      * Returns a reverse iterator past the first mapped byte, if a valid memory
-     * mapping exists, otherwise this function call is undefined behaviour.
+     * mapping exists, otherwise this function call is undefined behavior.
      */
     template<
         access_mode A = AccessMode,
@@ -251,13 +251,13 @@ public:
     /**
      * Returns a reference to the `i`th byte from the first requested byte (as returned
      * by `data`). If this is invoked when no valid memory mapping has been created
-     * prior to this call, undefined behaviour ensues.
+     * prior to this call, undefined behavior ensues.
      */
     reference operator[](const size_type i) noexcept { return data_[i]; }
     const_reference operator[](const size_type i) const noexcept { return data_[i]; }
 
     /**
-     * Establishes a memory mapping with AccessMode. If the mapping is unsuccesful, the
+     * Establishes a memory mapping with AccessMode. If the mapping is unsuccessful, the
      * reason is reported via `error` and the object remains in a state as if this
      * function hadn't been called.
      *
@@ -281,7 +281,7 @@ public:
             const size_type length, std::error_code& error);
 
     /**
-     * Establishes a memory mapping with AccessMode. If the mapping is unsuccesful, the
+     * Establishes a memory mapping with AccessMode. If the mapping is unsuccessful, the
      * reason is reported via `error` and the object remains in a state as if this
      * function hadn't been called.
      *
@@ -300,7 +300,7 @@ public:
 
     /**
      * Establishes a memory mapping with AccessMode. If the mapping is
-     * unsuccesful, the reason is reported via `error` and the object remains in
+     * unsuccessful, the reason is reported via `error` and the object remains in
      * a state as if this function hadn't been called.
      *
      * `handle`, which must be a valid file handle, which is used to memory map the
@@ -322,7 +322,7 @@ public:
 
     /**
      * Establishes a memory mapping with AccessMode. If the mapping is
-     * unsuccesful, the reason is reported via `error` and the object remains in
+     * unsuccessful, the reason is reported via `error` and the object remains in
      * a state as if this function hadn't been called.
      *
      * `handle`, which must be a valid file handle, which is used to memory map the
