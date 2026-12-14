@@ -21,6 +21,8 @@
 #ifndef MIO_PAGE_HEADER
 #define MIO_PAGE_HEADER
 
+#include <cstdint>
+
 #ifdef _WIN32
 # ifndef NOMINMAX
 #  define NOMINMAX
