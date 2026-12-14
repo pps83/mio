@@ -321,11 +321,18 @@ void basic_mmap<AccessMode, ByteT>::map(const String& path, const size_type offs
     }
 
     map(handle, offset, length, error);
-    // This MUST be after the call to map, as that sets this to true.
-    if(!error)
+    if(error)
     {
-        is_handle_internal_ = true;
+        // The failed call did not take the handle that was opened for it.
+#ifdef _WIN32
+        ::CloseHandle(handle);
+#else // POSIX
+        ::close(handle);
+#endif
+        return;
     }
+    // This MUST be after the call to map, as that sets this to false.
+    is_handle_internal_ = true;
 }
 
 template<access_mode AccessMode, typename ByteT>
